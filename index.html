@@ -54,6 +54,13 @@ button{cursor:pointer}
   padding:12px 16px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
+@media(max-width:400px){
+  .topbar-in{padding:9px 10px}
+  .brand h1{font-size:1.02rem}
+  .actions{gap:5px}
+  .pill-btn{padding:6px 9px;font-size:.76rem}
+  .pill-btn svg{width:13px;height:13px}
+}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand h1{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -285,9 +292,19 @@ button{cursor:pointer}
 .amp.drive .dot{background:var(--drive);box-shadow:0 0 8px var(--drive)}
 .amp.bass-amp .dot{background:var(--bass);box-shadow:0 0 8px var(--bass)}
 .rev-tag{font-family:var(--mono);font-size:.76rem;color:var(--muted);padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.3)}
+.control-bar{
+  display:flex;flex-wrap:wrap;gap:6px 10px;padding:8px 10px;border-radius:9px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);
+  font-family:var(--mono);font-size:.72rem;color:#dcdcdc
+}
+.base-fixa{
+  padding:9px 10px;border-radius:9px;background:rgba(181,124,255,.08);
+  border:1px solid rgba(181,124,255,.22);font-size:.78rem;line-height:1.45;color:#ded3ef
+}
 
 /* Knobs */
 .knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.knobs-five{grid-template-columns:repeat(5,1fr)}
 .knob{display:flex;flex-direction:column;align-items:center;gap:2px}
 .knob svg{width:56px;height:56px}
 .knob .v{font-family:var(--mono);font-size:1rem;font-weight:700;line-height:1}
@@ -680,6 +697,87 @@ const SONGS = [
   }
 ];
 
+// Configurações reais dos amplificadores por música.
+const G1_SETTINGS = {
+  house:{reverb:3},
+  bridge:{reverb:3},
+  anna:{reverb:2},
+  use:{reverb:3},
+  stone:{reverb:2,tremolo:"Speed 5 · Int 6 (verso)"},
+  creep:{reverb:2},
+  smells:{reverb:2},
+  plush:{reverb:2},
+  badrep:{reverb:1},
+  qotsa:{reverb:1},
+  kids:{reverb:1},
+  cpm22:{reverb:1},
+  killing:{reverb:1},
+  deftones:{reverb:1,drive:{gain:8,treble:6,middle:5}},
+  everlong:{reverb:2},
+  ihate:{reverb:2},
+  down:{reverb:2},
+  misery:{reverb:1},
+  toxicity:{reverb:1,drive:{gain:8,treble:5,middle:5}}
+};
+
+const G2_GAIN_OFF = new Set(["anna","use","stone","plush","badrep","down"]);
+const G2_THRASH_ON = new Set(["deftones"]);
+const G2_REVERB = {
+  house:2,bridge:1,anna:2,use:2,stone:1,creep:1,smells:1,plush:1,
+  badrep:0,qotsa:0,kids:0,cpm22:0,killing:0,deftones:0,everlong:1,
+  ihate:1,down:1,misery:0,toxicity:0
+};
+
+const BASS_SETTINGS = {
+  house:{tube:6,solid:3,comp:4,lowPass:1,highPass:1},
+  bridge:{tube:5,solid:4,comp:3,lowPass:0,highPass:0},
+  anna:{tube:5,solid:5,comp:4,lowPass:1,highPass:1},
+  use:{tube:7,solid:5,comp:4,lowPass:1,highPass:2},
+  stone:{tube:6,solid:3,comp:4,lowPass:1,highPass:1},
+  creep:{tube:5,solid:4,comp:4,lowPass:1,highPass:1},
+  smells:{tube:6,solid:6,comp:5,lowPass:1,highPass:2},
+  plush:{tube:5,solid:5,comp:4,lowPass:1,highPass:1},
+  badrep:{tube:6,solid:5,comp:4,lowPass:1,highPass:2},
+  qotsa:{tube:7,solid:6,comp:5,lowPass:1,highPass:2},
+  kids:{tube:6,solid:5,comp:4,lowPass:1,highPass:2},
+  cpm22:{tube:7,solid:6,comp:5,lowPass:1,highPass:2},
+  killing:{tube:7,solid:6,comp:5,lowPass:2,highPass:3},
+  deftones:{tube:7,solid:6,comp:5,lowPass:2,highPass:3},
+  everlong:{tube:6,solid:5,comp:4,lowPass:1,highPass:2},
+  ihate:{tube:6,solid:5,comp:4,lowPass:1,highPass:2},
+  down:{tube:6,solid:3,comp:3,lowPass:0,highPass:1},
+  misery:{tube:7,solid:6,comp:5,lowPass:1,highPass:2},
+  toxicity:{tube:7,solid:6,comp:5,lowPass:2,highPass:3}
+};
+
+const TRANS_OVERRIDES = {
+  house:"Primeira música: aquecimento limpo com Reverb 3 no Twin; a base do baixo começa com Tube 6.",
+  bridge:"Mantém afinação padrão. No Twin, limpa o Reverb para 3; no Hartke, mantenha Tube/High Pass altos.",
+  anna:"Clean da G1 com Reverb 2 e Gain OFF no Lead do Bandit; baixo com groove definido.",
+  use:"Mantém os clean/crunch abertos. Twin em Reverb 3; Gain OFF no Bandit; baixo em palheta.",
+  stone:"Twin em Reverb 2 com tremolo Speed 5/Int 6 no verso; Gain OFF no Bandit.",
+  creep:"Twin em Reverb 2; Bandit Gain ON no refrão; baixo em dedos com Low Pass 1.",
+  smells:"Twin em Reverb 2 e Bandit Gain ON; baixo em palheta com ataque definido.",
+  plush:"Mantém o crunch seco, Reverb 2 no Twin e Gain OFF no Lead do Bandit.",
+  badrep:"Twin Reverb 1, Bandit Gain OFF e baixo em palheta com Tube 6.",
+  qotsa:"Twin Reverb 1 e Bandit Gain ON; no Hartke, suba Tube para 7 e mantenha ataque forte.",
+  kids:"Mantém Reverb 1 no Twin e Gain ON no Bandit; baixo em palheta.",
+  cpm22:"Twin seco (Reverb 1), Bandit Gain ON e Hartke com Tube 7/High Pass 2.",
+  killing:"Reafinar para Drop D. Twin Reverb 1; Bandit Gain ON; Hartke suba Tube/High Pass para peso seco.",
+  deftones:"Mantém Drop D. Twin Drive Gain 8–9/Middle 5–6 e Reverb 1; Bandit Gain ON opcional no Thrash.",
+  everlong:"Mantém Drop D. Twin Reverb 2; Bandit Gain ON e baixo em palheta.",
+  ihate:"Mantém Drop D com Twin Reverb 2; Bandit Gain ON e Hartke em palheta.",
+  down:"Mantém meio tom abaixo. Twin Reverb 2 e Bandit Gain OFF; baixo com som quente.",
+  misery:"Drop Db com Twin Reverb 1, Bandit Gain ON e Tube do Hartke em 7.",
+  toxicity:"Última música: Drop C, Twin Reverb 1/Gain 8, Bandit Gain ON e Hartke com Tube 7/High Pass 3."
+};
+
+SONGS.forEach(song => {
+  if(TRANS_OVERRIDES[song.id]) song.trans = TRANS_OVERRIDES[song.id];
+});
+const killingSong = SONGS.find(song => song.id === "killing");
+if(killingSong) killingSong.rhythm.vocal = "Começa seco e cresce até explodir no final.";
+
 // State
 let selectedMember = "Todos";
 let activeSongIdx = null;
@@ -764,8 +862,10 @@ function renderList(){
   }).join("");
 }
 
-function knobSvg(val, label, accent){
-  const ang = -135 + val * 27;
+function knobSvg(val, label, accent, min=0, max=10){
+  const normalized = Math.max(0, Math.min(1, (val - min) / (max - min)));
+  const ang = -135 + normalized * 270;
+  const displayVal = min === -15 && val > 0 ? `+${val}` : val;
   let ticks = "";
   for(let i=0;i<=10;i++){
     const a = (-135 + i*27 - 90) * Math.PI / 180;
@@ -782,7 +882,7 @@ function knobSvg(val, label, accent){
         <rect x="37.5" y="16" width="5" height="20" rx="2.5" fill="${accent}"/>
       </g>
     </svg>
-    <span class="v">${val}</span>
+    <span class="v">${displayVal}</span>
     <span class="k">${label}</span>
   </div>`;
 }
@@ -823,6 +923,44 @@ function renderAmp(type, cfg){
     <div class="pu">
       ${pickupSvg(cfg.p, col)}
       <div class="pu-txt"><b>${POS[cfg.p][0]}</b><span>${POS[cfg.p][1]} da chave</span></div>
+    </div>
+  </div>`;
+}
+
+function renderG1Amp(type, cfg){
+  const isClean = type === "clean";
+  const col = isClean ? "#5fb3ff" : "#ff5a3c";
+  const songId = SONGS[activeSongIdx].id;
+  const override = G1_SETTINGS[songId]?.[type] || {};
+  const gain = override.gain ?? cfg.v;
+  const treble = override.treble ?? cfg.t;
+  const bass = cfg.b;
+  const middle = override.middle ?? cfg.m;
+  return `<div class="amp ${type}">
+    <div class="amp-bar">
+      <span class="amp-name"><span class="dot"></span>${isClean?"Clean":"Drive"}</span>
+    </div>
+    <div class="knobs">
+      ${knobSvg(isClean?cfg.v:gain, isClean?"Vol":"Gain", col, 1, 10)}
+      ${knobSvg(treble, "Treble", col, 1, 10)}
+      ${knobSvg(bass, "Bass", col, 1, 10)}
+      ${knobSvg(middle, "Middle", col, 1, 10)}
+    </div>
+  </div>`;
+}
+
+function renderG2Amp(type, cfg){
+  const isClean = type === "clean";
+  const col = isClean ? "#5fb3ff" : "#ff5a3c";
+  return `<div class="amp ${type}">
+    <div class="amp-bar">
+      <span class="amp-name"><span class="dot"></span>${isClean?"Clean":"Lead (Drive)"}</span>
+    </div>
+    <div class="knobs">
+      ${knobSvg(isClean?cfg.v:cfg.v, isClean?"Vol":"Pre Gain", col, 0, 10)}
+      ${knobSvg(cfg.b, "Low", col, 0, 10)}
+      ${knobSvg(cfg.m, "Mid", col, 0, 10)}
+      ${knobSvg(isClean?cfg.t:Math.min(5, Math.max(4, cfg.t)), "High", col, 0, 10)}
     </div>
   </div>`;
 }
@@ -870,44 +1008,65 @@ function renderDetail(){
 
   const g1Card = show("g1") ? `<article class="card">
     <div class="card-head">
-      <span class="card-title" style="color:var(--clean)">${ICONS.g1}Guitarra 1</span>
+      <span class="card-title" style="color:var(--clean)">${ICONS.g1}Guitarra 1 · Fender Twin Amp</span>
       ${g1Player ? `<span class="player-tag${g1Player===selectedMember?" me":""}">${g1Player}</span>` : ""}
     </div>
     ${renderMap(song.g1.map)}
-    ${song.g1.clean ? renderAmp("clean", song.g1.clean) : ""}
-    ${song.g1.drive ? renderAmp("drive", song.g1.drive) : ""}
+    ${(() => {
+      const g1 = G1_SETTINGS[song.id] || {reverb:1};
+      return `<div class="control-bar"><span>Bright OFF</span><span>Presence 4</span><span>Reverb ${g1.reverb}</span>${g1.tremolo?`<span>Tremolo: ${g1.tremolo}</span>`:""}</div>`;
+    })()}
+    ${song.g1.clean ? renderG1Amp("clean", song.g1.clean) : ""}
+    ${song.g1.drive ? renderG1Amp("drive", song.g1.drive) : ""}
     <p class="note">${song.g1.note}</p>
   </article>` : "";
 
   const g2Card = show("g2") ? `<article class="card">
     <div class="card-head">
-      <span class="card-title" style="color:#ff8670">${ICONS.g2}Guitarra 2</span>
+      <span class="card-title" style="color:#ff8670">${ICONS.g2}Guitarra 2 · Peavey Bandit 112</span>
       ${g2Player ? `<span class="player-tag${g2Player===selectedMember?" me":""}">${g2Player}</span>` : `<span class="player-tag">Opcional</span>`}
     </div>
     ${renderMap(song.g2.map)}
-    ${song.g2.clean ? renderAmp("clean", song.g2.clean) : ""}
-    ${song.g2.drive ? renderAmp("drive", song.g2.drive) : ""}
+    ${(() => {
+      const gain = G2_GAIN_OFF.has(song.id) ? "OFF" : "ON";
+      const thrash = G2_THRASH_ON.has(song.id) ? "ON opcional" : "OFF";
+      const reverb = G2_REVERB[song.id] ?? 0;
+      return `<div class="control-bar">
+        <span>Input: High Gain</span><span>Presence 4</span><span>T. Dynamics 60%</span><span>Bright OFF</span>
+        <span>Gain: ${gain}</span><span>Thrash: ${thrash}</span><span>Reverb ${reverb}</span>
+      </div>
+      <p class="obs-note" style="margin:0">Manter botão Lead pressionado (IN) para alternar no pedal.</p>`;
+    })()}
+    ${song.g2.clean ? renderG2Amp("clean", song.g2.clean) : ""}
+    ${song.g2.drive ? renderG2Amp("drive", song.g2.drive) : ""}
     <p class="note">${song.g2.note}</p>
   </article>` : "";
 
   const b = song.bass;
   const bassCard = show("bass") ? `<article class="card">
     <div class="card-head">
-      <span class="card-title" style="color:var(--bass)">${ICONS.bass}Baixo</span>
+      <span class="card-title" style="color:var(--bass)">${ICONS.bass}Baixo · Hartke HA3500</span>
       ${bassPlayer ? `<span class="player-tag${bassPlayer===selectedMember?" me":""}">${bassPlayer}</span>` : ""}
     </div>
     ${hasAlt && song.str4 ? `<div class="strs" style="grid-template-columns:repeat(4,1fr)">${song.str4.map((n,idx)=>
       `<span class="str${n!==STD4[idx]?" chg":""}"><small>${4-idx}ª</small>${n}</span>`
     ).join("")}</div>` : ""}
     <div class="amp bass-amp">
-      <div class="amp-bar"><span class="amp-name"><span class="dot"></span>Amp Baixo</span><span class="rev-tag">${b.tech}</span></div>
-      <div class="knobs">
-        ${knobSvg(b.amp.g, "Gain", "#b57cff")}
-        ${knobSvg(b.amp.b, "Bass", "#b57cff")}
-        ${knobSvg(b.amp.m, "Mid", "#b57cff")}
-        ${knobSvg(b.amp.t, "Treble", "#b57cff")}
+      <div class="amp-bar"><span class="amp-name"><span class="dot"></span>Preamp / Comp</span><span class="rev-tag">${b.tech}</span></div>
+      <div class="knobs knobs-five">
+        ${(() => {
+          const eq = BASS_SETTINGS[song.id] || {tube:5,solid:4,comp:4,lowPass:0,highPass:0};
+          return `
+            ${knobSvg(eq.tube, "Tube (A)", "#b57cff", 0, 10)}
+            ${knobSvg(eq.solid, "Solid (B)", "#b57cff", 0, 10)}
+            ${knobSvg(eq.comp, "Comp", "#b57cff", 0, 10)}
+            ${knobSvg(eq.lowPass, "Low Pass", "#b57cff", -15, 15)}
+            ${knobSvg(eq.highPass, "High Pass", "#b57cff", -15, 15)}
+          `;
+        })()}
       </div>
     </div>
+    <div class="base-fixa"><b>Base fixa do ensaio</b><br>Input: Passive (Active só com bateria 9V) · EQ Gráfico (IN): 30Hz -2 | 64Hz +1 | 125Hz +1 | 250Hz +1 | 500Hz +2 | 1kHz +1 | 2–5kHz 0 | 8kHz -1 (não cavar médios).</div>
     <div class="specs">
       <div class="spec"><small>Captador</small><b>${b.pu}</b></div>
       <div class="spec"><small>Tone</small><b>${b.tone} / 10</b></div>
