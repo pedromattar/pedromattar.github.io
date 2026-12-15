@@ -1,69 +1,759 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://www.linkedin.com/in/pedro-mattar-garcia/">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedro Mattar — Redirecting to LinkedIn...</title>
-  <link rel="canonical" href="https://www.linkedin.com/in/pedro-mattar-garcia/">
-  <meta property="og:title" content="Pedro Mattar">
-  <meta property="og:description" content="Redirecting to Pedro Mattar's LinkedIn Profile.">
-  <meta property="og:url" content="https://www.linkedin.com/in/pedro-mattar-garcia/">
-  <meta property="og:type" content="profile">
-  <script>
-    window.location.replace("https://www.linkedin.com/in/pedro-mattar-garcia/");
-  </script>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      background-color: #0b0f17;
-      color: #f8fafc;
-      text-align: center;
-    }
-    .container {
-      padding: 2rem;
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-      max-width: 400px;
-    }
-    .spinner {
-      border: 3px solid rgba(255, 255, 255, 0.1);
-      border-top: 3px solid #0077b5;
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 1.25rem;
-    }
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    a {
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Expanta Estudio">
+<title>Expanta Estudio</title>
+<style>
+:root{
+  --bg:#121212;
+  --surface:#181818;
+  --surface-2:#242424;
+  --surface-3:#2e2e2e;
+  --line:#2b2b2b;
+  --fg:#ffffff;
+  --muted:#a7a7a7;
+  --dim:#6a6a6a;
+  --green:#1db954;
+  --green-dim:rgba(29,185,84,.15);
+  --clean:#5fb3ff;
+  --clean-dim:rgba(95,179,255,.14);
+  --drive:#ff5a3c;
+  --drive-dim:rgba(255,90,60,.14);
+  --bass:#b57cff;
+  --bass-dim:rgba(181,124,255,.14);
+  --drums:#ffb84d;
+  --drums-dim:rgba(255,184,77,.14);
+  --vocal:#3ce0a8;
+  --vocal-dim:rgba(60,224,168,.14);
+  --warn:#ffd27a;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font);overflow-x:hidden;min-height:100%}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* Header */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(18,18,18,.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1120px;margin:0 auto;
+  padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand h1{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:999px;
+  border:1px solid #3a3a3a;background:var(--surface-2);
+  color:var(--fg);font-size:.82rem;font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s;
+}
+.pill-btn:hover{background:var(--surface-3);border-color:#525252}
+.pill-btn.spot{border-color:rgba(29,185,84,.45);background:var(--green-dim);color:#5be58b}
+.pill-btn.spot:hover{background:rgba(29,185,84,.24)}
+.pill-btn svg{width:15px;height:15px;flex:none}
+
+/* Main container */
+.container{max-width:1120px;margin:0 auto;padding:14px 16px 24px}
+
+/* Member filter grid — no horizontal scroll */
+.members{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-bottom:14px;
+}
+@media(min-width:640px){
+  .members{display:flex;flex-wrap:wrap;gap:8px}
+  .members button{flex:0 0 auto;padding:9px 18px}
+}
+.members button{
+  padding:9px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);
+  color:var(--fg);font-size:.88rem;font-weight:600;
+  text-align:center;transition:all .15s;
+}
+.members button:hover{background:var(--surface-3)}
+.members button[aria-pressed="true"]{
+  background:var(--green);border-color:var(--green);color:#000;font-weight:700;
+}
+
+/* Member summary strip */
+.summary{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:11px 14px;margin-bottom:12px;
+  border-radius:10px;background:var(--surface);border:1px solid var(--line);
+}
+.summary b{font-size:.95rem;font-weight:700}
+.summary .counts{color:var(--muted);font-size:.84rem;display:flex;flex-wrap:wrap;gap:6px 10px}
+
+/* Song list — Spotify standard spacing */
+.list{display:flex;flex-direction:column;gap:2px}
+.track{
+  display:flex;align-items:center;gap:12px;
+  width:100%;padding:8px 10px;border-radius:8px;
+  border:0;background:transparent;text-align:left;
+  min-height:68px;transition:background .12s,opacity .15s;
+}
+.track:hover{background:rgba(255,255,255,.07)}
+.track:active{background:rgba(255,255,255,.11)}
+.track.dim{opacity:.42}
+.track .idx{
+  width:22px;flex:none;text-align:right;
+  font-family:var(--mono);font-size:.86rem;color:var(--muted);
+}
+.track .art{
+  width:52px;height:52px;flex:none;border-radius:6px;
+  overflow:hidden;background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;
+}
+.track .art img{width:100%;height:100%;object-fit:cover;display:block}
+.track .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.track .title{
+  font-size:1rem;font-weight:600;color:var(--fg);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.track .artist{
+  font-size:.84rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.track .right{
+  display:flex;align-items:center;gap:6px;flex-shrink:0;
+}
+
+/* Badges */
+.tune-chip{
+  font-family:var(--mono);font-size:.72rem;font-weight:700;
+  padding:4px 8px;border-radius:6px;
+  background:var(--drive-dim);color:#ff937d;border:1px solid rgba(255,90,60,.35);
+  white-space:nowrap;
+}
+.role-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.76rem;font-weight:700;padding:4px 9px;border-radius:999px;
+  white-space:nowrap;border:1px solid transparent;
+}
+.role-chip svg{width:13px;height:13px;flex:none}
+.role-g1{background:var(--clean-dim);color:var(--clean);border-color:rgba(95,179,255,.32)}
+.role-g2{background:var(--drive-dim);color:#ff8670;border-color:rgba(255,90,60,.32)}
+.role-bass{background:var(--bass-dim);color:var(--bass);border-color:rgba(181,124,255,.32)}
+.role-drums{background:var(--drums-dim);color:var(--drums);border-color:rgba(255,184,77,.32)}
+.role-vocal{background:var(--vocal-dim);color:var(--vocal);border-color:rgba(60,224,168,.32)}
+
+/* Detail / Roadie View */
+.detail-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.nav-group{display:flex;align-items:center;gap:8px}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);
+  color:var(--fg);font-size:.84rem;font-weight:600;
+}
+.nav-btn:hover:not(:disabled){background:var(--surface-3)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+
+.hero{
+  display:flex;align-items:center;gap:16px;
+  padding:16px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(24,24,24,.95));
+  border:1px solid var(--line);margin-bottom:14px;
+}
+.hero .art-lg{
+  width:84px;height:84px;flex:none;border-radius:10px;
+  overflow:hidden;background:var(--surface-2);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+@media(min-width:640px){.hero .art-lg{width:104px;height:104px}}
+.hero .art-lg img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .hmeta{flex:1;min-width:0}
+.hero .kicker{font-size:.78rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.hero h2{margin:0;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+@media(min-width:640px){.hero h2{font-size:1.85rem}}
+.hero .sub{margin-top:4px;color:var(--muted);font-size:.92rem}
+
+.banner-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.tune-box{
+  padding:12px 14px;border-radius:12px;
+  background:rgba(255,90,60,.1);border:1px solid rgba(255,90,60,.38);
+  display:flex;flex-direction:column;gap:8px;
+}
+.tune-box .tb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.86rem;font-weight:700;color:#ffb4a5}
+.strs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.str{
+  display:flex;flex-direction:column;align-items:center;padding:6px 4px;
+  border-radius:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);
+  font-family:var(--mono);font-size:1rem;font-weight:700;
+}
+.str small{font-family:var(--font);font-size:.66rem;font-weight:500;color:var(--muted)}
+.str.chg{background:var(--drive);color:#140503;border-color:var(--drive)}
+.str.chg small{color:#2b0c07}
+
+.trans-box{
+  padding:10px 14px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line);
+  border-left:3px solid var(--green);
+  font-size:.86rem;line-height:1.4;color:#e5e5e5;
+}
+.trans-box b{color:var(--green);margin-right:6px}
+
+/* Lineup strip */
+.lineup-bar{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:12px 14px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);
+  margin-bottom:14px;
+}
+.lu-item{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--line);
+  font-size:.82rem;
+}
+.lu-item.me{border-color:var(--green);background:var(--green-dim)}
+.lu-item .who{font-weight:700}
+.lu-item .what{color:var(--muted)}
+.lu-item.me .what{color:#b6f7cd}
+
+/* Instrument filter tabs inside detail */
+.ifilter{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
+}
+.ifilter button{
+  padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);
+  color:var(--muted);font-size:.84rem;font-weight:600;
+}
+.ifilter button[aria-pressed="true"]{
+  background:var(--fg);color:#000;border-color:var(--fg);
+}
+
+/* Roadie cards grid */
+.cards{
+  display:grid;grid-template-columns:1fr;gap:14px;
+}
+@media(min-width:860px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards .full{grid-column:1/-1}
+}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);padding-bottom:10px;
+}
+.card-title{display:flex;align-items:center;gap:8px;font-size:1.05rem;font-weight:800}
+.card-title svg{width:18px;height:18px;flex:none}
+.player-tag{
+  font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+}
+.player-tag.me{background:var(--green-dim);color:#65eb95;border-color:rgba(29,185,84,.4)}
+
+/* Amp block */
+.amp{
+  border-radius:12px;padding:12px;
+  background:var(--surface-2);border:1px solid #333;
+  display:flex;flex-direction:column;gap:10px;
+}
+.amp.clean{border-left:3px solid var(--clean)}
+.amp.drive{border-left:3px solid var(--drive)}
+.amp.bass-amp{border-left:3px solid var(--bass)}
+.amp-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.amp-name{display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.dot{width:9px;height:9px;border-radius:50%}
+.amp.clean .dot{background:var(--clean);box-shadow:0 0 8px var(--clean)}
+.amp.drive .dot{background:var(--drive);box-shadow:0 0 8px var(--drive)}
+.amp.bass-amp .dot{background:var(--bass);box-shadow:0 0 8px var(--bass)}
+.rev-tag{font-family:var(--mono);font-size:.76rem;color:var(--muted);padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.3)}
+
+/* Knobs */
+.knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.knob{display:flex;flex-direction:column;align-items:center;gap:2px}
+.knob svg{width:56px;height:56px}
+.knob .v{font-family:var(--mono);font-size:1rem;font-weight:700;line-height:1}
+.knob .k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* Pickup diagram */
+.pu{
+  display:flex;align-items:center;gap:12px;
+  padding-top:10px;border-top:1px solid rgba(255,255,255,.08);
+}
+.pu svg{width:144px;height:auto;flex:none}
+.pu-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pu-txt b{font-size:.88rem}
+.pu-txt span{font-size:.78rem;color:var(--muted)}
+
+/* Section map inside card */
+.map{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.step{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:7px;font-size:.78rem;font-weight:600;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.step i{width:7px;height:7px;border-radius:50%;flex:none}
+.step.C i{background:var(--clean)}
+.step.D i{background:var(--drive)}
+.step.S{color:var(--muted)}
+.step.S i{background:#666}
+.arr{color:var(--dim);font-size:.75rem}
+
+.note{
+  margin:0;font-size:.86rem;line-height:1.45;color:#dcdcdc;
+  padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.04);
+}
+.obs-note{
+  margin:0;font-size:.85rem;line-height:1.4;color:var(--warn);
+  padding:9px 12px;border-radius:9px;background:rgba(255,210,122,.09);
+  border:1px solid rgba(255,210,122,.28);font-weight:600;
+}
+
+/* Specs grid for bass/drums */
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.spec{
+  padding:9px 11px;border-radius:9px;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.spec small{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.spec b{font-size:.88rem}
+
+/* Toxicity parts */
+.parts{display:flex;flex-direction:column;gap:8px}
+.part{
+  display:grid;grid-template-columns:28px 1fr;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.part.D{border-left:3px solid var(--drive)}
+.part.C{border-left:3px solid var(--clean)}
+.part.S{border-left:3px solid #666}
+.part .pnum{font-family:var(--mono);color:var(--muted);font-weight:700;text-align:center}
+.part .phead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.part .phead b{font-size:.94rem}
+.part .phead small{color:var(--muted);font-style:italic;font-size:.76rem}
+.part .ptags{margin-left:auto;display:flex;gap:5px}
+.part .ptag{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid currentColor}
+.ptag.D{color:var(--drive)} .ptag.C{color:var(--clean)} .ptag.S{color:var(--muted)}
+.part .pcue{font-size:.85rem;color:#e0e0e0;line-height:1.4}
+.part .ptip{font-size:.8rem;color:var(--muted);margin-top:3px}
+
+/* Tuner sheet */
+.backdrop{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(0,0,0,.68);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet{
+  width:100%;max-width:560px;
+  background:#1c1c1e;border-top:1px solid #38383a;
+  border-radius:20px 20px 0 0;
+  padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 -12px 40px rgba(0,0,0,.65);
+}
+@media(min-width:600px){
+  .backdrop{align-items:center;padding:20px}
+  .sheet{border-radius:18px;border:1px solid #38383a;padding:20px}
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-head b{font-size:1.1rem;font-weight:800}
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:#121212;padding:4px;border-radius:10px;border:1px solid var(--line);
+}
+.seg button{
+  padding:8px;border-radius:7px;border:0;background:transparent;
+  color:var(--muted);font-size:.84rem;font-weight:700;
+}
+.seg button[aria-pressed="true"]{background:var(--surface-3);color:var(--fg)}
+.t-presets{display:flex;flex-wrap:wrap;gap:6px}
+.t-presets button{
+  padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:#121212;
+  color:var(--muted);font-size:.78rem;font-weight:700;
+}
+.t-presets button[aria-pressed="true"]{background:var(--green);color:#000;border-color:var(--green)}
+.pegs{display:grid;gap:8px}
+.pegs.g6{grid-template-columns:repeat(6,1fr)}
+.pegs.b4{grid-template-columns:repeat(4,1fr)}
+.peg{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:14px 4px;border-radius:12px;
+  border:1.5px solid #333;background:#121212;color:var(--fg);
+  font-family:var(--mono);font-size:1.25rem;font-weight:700;
+}
+.peg small{font-family:var(--font);font-size:.68rem;font-weight:500;color:var(--muted)}
+.peg.chg{border-color:rgba(255,90,60,.65)}
+.peg[aria-pressed="true"]{background:var(--green);color:#000;border-color:var(--green)}
+.peg[aria-pressed="true"] small{color:#052811}
+.thint{margin:0;font-size:.8rem;color:var(--muted);line-height:1.35}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="spinner"></div>
-    <h2 style="margin: 0 0 0.5rem; font-size: 1.25rem;">Redirecting to LinkedIn...</h2>
-    <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">
-      If you are not redirected automatically, <br>
-      <a href="https://www.linkedin.com/in/pedro-mattar-garcia/">click here to view my profile</a>.
-    </p>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1>Expanta Estudio</h1>
+    </div>
+    <div class="actions">
+      <button class="pill-btn" id="openTuner" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v8a3 3 0 0 0 6 0V3"/><path d="M12 14v7"/><path d="M8 21h8"/></svg>
+        Afinador
+      </button>
+      <a class="pill-btn spot" href="https://open.spotify.com/playlist/48j6PVUdWa86T4cR9C8fbE" target="_blank" rel="noopener">
+        Spotify ↗
+      </a>
+    </div>
   </div>
-</body>
-</html>
+</header>
+
+<main class="container">
+  <!-- LIST VIEW -->
+  <section id="listView">
+    <div class="members" id="members"></div>
+    <div class="summary" id="summary" hidden></div>
+    <div class="list" id="songList"></div>
+  </section>
+
+  <!-- DETAIL / ROADIE VIEW -->
+  <section id="detailView" hidden></section>
+</main>
+
+<!-- TUNER MODAL -->
+<div class="backdrop" id="tunerModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Afinador">
+    <div class="sheet-head">
+      <b id="tunerTitle">Afinador</b>
+      <button class="pill-btn" id="closeTuner" type="button">Fechar</button>
+    </div>
+    <div class="seg" id="tunerInst">
+      <button type="button" data-inst="g" aria-pressed="true">Guitarra (6)</button>
+      <button type="button" data-inst="b" aria-pressed="false">Baixo (4)</button>
+    </div>
+    <div class="t-presets" id="tunerPresets"></div>
+    <div class="pegs g6" id="tunerPegs"></div>
+    <p class="thint">Toque numa corda para ouvir a nota de referência. Toque novamente para parar.</p>
+  </div>
+</div>
+
+<script>
+const MEMBERS = ["Todos", "Cella", "Mattar", "Camargo", "Godoy", "João"];
+const STD6 = ["E","A","D","G","B","E"];
+const STD4 = ["E","A","D","G"];
+const POS = {
+  1:["Ponte","Posição 1"],
+  2:["Ponte + Meio","Posição 2"],
+  3:["Meio","Posição 3"],
+  4:["Meio + Braço","Posição 4"],
+  5:["Braço","Posição 5"]
+};
+const ACTIVE = {1:[2],2:[1,2],3:[1],4:[0,1],5:[0]};
+
+const ICONS = {
+  g1:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l-6 6"/><path d="M18 2l4 4"/><path d="M14 10c-2-1-5 0-6 2l-4 4a4 4 0 0 0 5.6 5.6l4-4c2-1 3-4 2-6z"/></svg>`,
+  g2:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l-6 6"/><path d="M18 2l4 4"/><path d="M14 10c-2-1-5 0-6 2l-4 4a4 4 0 0 0 5.6 5.6l4-4c2-1 3-4 2-6z"/></svg>`,
+  bass:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 4L9 15"/><circle cx="7.5" cy="16.5" r="4.5"/><path d="M17 3l4 4"/></svg>`,
+  drums:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="11" rx="8" ry="3.5"/><path d="M4 11v6c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5v-6"/><path d="M5 4l5 4M19 4l-5 4"/></svg>`,
+  vocal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M8 22h8"/></svg>`
+};
+
+const ROLE_META = {
+  "Guitarra 1":{cls:"role-g1",short:"Guit 1",icon:ICONS.g1,cat:"Guit"},
+  "Guitarra 2":{cls:"role-g2",short:"Guit 2",icon:ICONS.g2,cat:"Guit"},
+  "Baixo":{cls:"role-bass",short:"Baixo",icon:ICONS.bass,cat:"Baixo"},
+  "Bateria":{cls:"role-drums",short:"Bateria",icon:ICONS.drums,cat:"Batera"},
+  "Vocal":{cls:"role-vocal",short:"Vocal",icon:ICONS.vocal,cat:"Vocal"}
+};
+
+// C(vol/gain, bass, mid, treble, pickup, reverb)
+const C = (v,b,m,t,p,r=1)=>({v,b,m,t,p,r});
+
+// Ordem otimizada por afinação e transições de amp
+const SONGS = [
+  {
+    id:"house", n:"House of the Rising Sun", a:"The Animals", bpm:78, tune:"Padrão",
+    trans:"Primeira música: aquecimento limpo com reverb leve.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 1",Camargo:"Baixo",Godoy:"Bateria"},
+    g1:{clean:C(4,5,5,6,4,3),drive:C(4,5,6,5,1,2),map:[["Intro","C"],["Versos","C"],["Clímax","D"],["Final","C"]],note:"Arpejo constante em 6/8; se quiser crescer nos últimos versos, use crunch bem leve."},
+    g2:{clean:C(4,5,6,5,5,3),drive:null,map:[["Versos","S"],["Refrão / Clímax","C"]],note:"Sem guitarra 2 fixa na formação; se dobrar, segure acordes longos no braço (estilo órgão)."},
+    bass:{amp:{g:4,b:6,m:5,t:4},pu:"Braço",tone:"5",tech:"Dedos",note:"Notas longas marcando a cabeça de cada compasso em 6/8."},
+    rhythm:{drums:"Condução em 6/8 no ride; cresce a dinâmica nos últimos 2 versos.",vocal:"Começa contido e rasga nos versos finais."}
+  },
+  {
+    id:"bridge", n:"Under the Bridge", a:"Red Hot Chili Peppers", bpm:84, tune:"Padrão",
+    trans:"Mantém afinação padrão e clean parecido (só sobe leve o treble).",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 1",Godoy:"Bateria",João:"Baixo"},
+    g1:{clean:C(4,5,5,7,5,2),drive:C(4,5,6,5,4,1),map:[["Intro","C"],["Versos","C"],["Refrão","C"],["Final","D"]],note:"Braço limpo na intro; no refrão abre um pouco o ataque. Chorus leve no final se tiver."},
+    g2:{clean:null,drive:null,map:[["Música toda","S"]],note:"Música de uma guitarra só."},
+    bass:{amp:{g:4,b:6,m:6,t:5},pu:"Braço + Ponte",tone:"6",tech:"Dedos",note:"Entra depois do primeiro verso com linhas melódicas bem definidas."},
+    rhythm:{drums:"Entra só no segundo verso; ghost notes leves na caixa e final lento.",vocal:"Começa intimista com a guitarra e ganha coro no final."}
+  },
+  {
+    id:"anna", n:"Anna Júlia", a:"Los Hermanos", bpm:138, tune:"Padrão",
+    trans:"Mesmo clean base; liga o crunch leve para refrão e solo.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 1",Camargo:"Guitarra 2",Godoy:"Bateria"},
+    g1:{clean:C(4,5,5,6,4,2),drive:C(5,5,6,6,1,1),map:[["Intro","D"],["Verso","C"],["Refrão","D"],["Solo","D"],["Final","D"]],note:"Levada limpa e estalada no verso; abre pro crunch direto no refrão."},
+    g2:{clean:C(4,5,6,6,2,2),drive:C(5,5,7,6,1,1),map:[["Intro","D"],["Verso","C"],["Refrão","D"],["Solo","D"],["Final","D"]],note:"Dobra o riff da intro e puxa o solo com médios destacados."},
+    bass:{amp:{g:4,b:6,m:6,t:5},pu:"Ponte + Braço",tone:"6",tech:"Dedos",note:"Linha pulada acompanhando o bumbo; segura o groove no verso."},
+    rhythm:{drums:"Levada reta e animada; virada marcando a volta de cada refrão.",vocal:"Refrão alto com backing da banda toda."}
+  },
+  {
+    id:"use", n:"Use Somebody", a:"Kings of Leon", bpm:137, tune:"Padrão",
+    trans:"Mantém clean + crunch; só abre um pouco mais de reverb.",
+    lineup:{Cella:"Baixo",Mattar:"Guitarra 1",Camargo:"Guitarra 2",Godoy:"Bateria",João:"Vocal"},
+    g1:{clean:C(4,5,5,6,4,3),drive:C(5,5,6,6,1,2),map:[["Intro","C"],["Verso","C"],["Refrão","D"],["Ponte","D"],["Final","D"]],note:"Acordes abertos com sustain; drive aberto sem embolar nos graves."},
+    g2:{clean:C(4,5,6,7,2,3),drive:C(6,5,7,6,1,2),map:[["Intro","C"],["Verso","C"],["Refrão","D"],["Solo","D"],["Final","D"]],note:"Linha aguda constante no refrão (delay curto ajuda muito)."},
+    bass:{amp:{g:4,b:6,m:6,t:5},pu:"Braço + Ponte",tone:"6",tech:"Palheta",note:"Colcheias firmes empurrando a música do início ao fim."},
+    rhythm:{drums:"Caixa bem presente e ataque constante nos pratos do refrão.",vocal:"João assume o vocal aqui; rasga no refrão."}
+  },
+  {
+    id:"stone", n:"Like a Stone", a:"Audioslave", bpm:108, tune:"Padrão",
+    trans:"Quase sem mexer no clean; drive fica só num crunch encorpado.",
+    obs:"Treino: precisa de baixo firme segurando o verso.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 1",Camargo:"Baixo",Godoy:"Bateria"},
+    g1:{clean:C(3,5,5,6,3,2),drive:C(5,5,6,5,1,1),map:[["Intro","C"],["Verso","C"],["Refrão","D"],["Solo","D"],["Final","C"]],note:"Refrão é só um crunch. Tremolo no verso se tiver."},
+    g2:{clean:C(3,5,5,6,3,2),drive:C(6,5,7,4,5,1),map:[["Intro","C"],["Verso","C"],["Refrão","D"],["Solo","D"],["Final","C"]],note:"Sem whammy, toque o solo uma oitava acima no captador do braço."},
+    bass:{amp:{g:4,b:7,m:5,t:4},pu:"Braço",tone:"5",tech:"Dedos",note:"Grave cheio e lento conduzindo o verso enquanto a guitarra fica esparsa."},
+    rhythm:{drums:"Groove seco e espaçado no verso; abre no chimbal no refrão.",vocal:"Dinâmica bem contrastada entre verso calmo e refrão alto."}
+  },
+  {
+    id:"creep", n:"Creep", a:"Radiohead", bpm:92, tune:"Padrão",
+    trans:"Mesmo clean do bloco; sobe o gain do drive pra explodir no refrão.",
+    lineup:{Cella:"Vocal",Mattar:"Bateria",Camargo:"Guitarra 2",Godoy:"Baixo",João:"Guitarra 1"},
+    g1:{clean:C(3,5,5,6,4,2),drive:C(6,5,6,5,1,1),map:[["Verso","C"],["Refrão","D"],["Verso","C"],["Refrão","D"],["Ponte","D"],["Final","C"]],note:"Pise no drive junto com o ka-chunk da guitarra 2."},
+    g2:{clean:null,drive:C(8,5,7,5,1,0),map:[["Verso","S"],["Ka-chunk","D"],["Refrão","D"],["Verso","S"],["Refrão","D"],["Ponte","D"]],note:"Silêncio no verso. Os dois golpes secos antes do refrão são a marca da música."},
+    bass:{amp:{g:4,b:6,m:6,t:5},pu:"Braço + Ponte",tone:"6",tech:"Dedos",note:"Linha contínua em G–B–C–Cm conectando verso e refrão."},
+    rhythm:{drums:"Mattar na bateria! Segura o tempo firme na entrada do ka-chunk.",vocal:"Falsete na ponte; cai a dinâmica toda no último verso."}
+  },
+  {
+    id:"smells", n:"Smells Like Teen Spirit", a:"Nirvana", bpm:117, tune:"Padrão",
+    trans:"Mantém o mesmo clean; ajusta o drive pra 7 (grunge aberto).",
+    obs:"Treino: atenção ao tempo pra não correr nos refrões.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 2",Camargo:"Baixo",Godoy:"Bateria",João:"Guitarra 1"},
+    g1:{clean:C(3,5,5,6,4,1),drive:C(7,5,6,5,1,1),map:[["Intro","C"],["Intro","D"],["Verso","C"],["Hello","D"],["Refrão","D"],["Solo","D"]],note:"A intro começa limpa e entra o drive. Chorus no verso se tiver."},
+    g2:{clean:null,drive:C(7,5,7,5,1,1),map:[["Intro","D"],["Verso","S"],["Hello","D"],["Refrão","D"],["Solo","D"]],note:"Descansa no verso; o solo segue a melodia da voz."},
+    bass:{amp:{g:5,b:6,m:6,t:5},pu:"Ponte + Braço",tone:"7",tech:"Palheta",note:"Palhetada forte acompanhando o bumbo; segura o verso junto com a batera."},
+    rhythm:{drums:"Não acelerar no 'Hello' nem na virada pro refrão.",vocal:"Explosão no refrão; controla a respiração no final."}
+  },
+  {
+    id:"plush", n:"Plush", a:"Stone Temple Pilots", bpm:145, tune:"Padrão",
+    trans:"A partir daqui desliga o clean (só drive). Abaixa o gain pra 5.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 1",Godoy:"Bateria",João:"Baixo"},
+    g1:{clean:null,drive:C(5,6,6,5,1,1),map:[["Verso","D"],["Refrão","D"]],note:"No verso, volume da guitarra em 7; no refrão, abre pra 10."},
+    g2:{clean:null,drive:C(6,5,7,5,1,1),map:[["Verso","D"],["Refrão","D"]],note:"Se houver segunda guitarra, faz preenchimentos e licks entre as frases."},
+    bass:{amp:{g:4,b:6,m:6,t:5},pu:"Braço + Ponte",tone:"6",tech:"Dedos",note:"Linha bem melódica nos versos; evita embolar com os acordes da guitarra."},
+    rhythm:{drums:"Caixa forte no contratempo e paradas limpas na intro.",vocal:"Voz encorpada nos graves do verso."}
+  },
+  {
+    id:"badrep", n:"Bad Reputation", a:"Joan Jett & the Blackhearts", bpm:168, tune:"Padrão",
+    trans:"Praticamente o mesmo crunch de Plush — só sobe +1 no treble.",
+    lineup:{},
+    g1:{clean:null,drive:C(5,5,6,6,1,0),map:[["Música toda","D"]],note:"Crunch direto, power chords abertos e corte seco nas pausas."},
+    g2:{clean:null,drive:C(6,5,7,6,1,0),map:[["Música toda","D"]],note:"Mesma pegada, com mais ataque e dobra dos riffs."},
+    bass:{amp:{g:5,b:6,m:6,t:5},pu:"Ponte",tone:"7",tech:"Palheta",note:"Colcheias retas em alta velocidade acompanhando os power chords."},
+    rhythm:{drums:"Rápida e reta; atenção nos breaks secos do refrão.",vocal:"Gritado e direto, com coro da banda no refrão."}
+  },
+  {
+    id:"qotsa", n:"Go With The Flow", a:"Queens of the Stone Age", bpm:158, tune:"Padrão",
+    trans:"Sobe o gain pra 7 e zera o reverb — esse timbre fica igual pelas próximas 3 músicas.",
+    obs:"Treino: Mattar no solo.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 2",Camargo:"Guitarra 1",Godoy:"Bateria",João:"Baixo"},
+    g1:{clean:null,drive:C(7,5,7,5,1,0),map:[["Música toda","D"]],note:"E, C, A com palm mute firme o tempo todo. Reverb zerado pra não embolar."},
+    g2:{clean:null,drive:C(7,5,8,5,1,0),map:[["Música toda","D"]],note:"Licks agudos, frase do refrão e solo. Delay curto se tiver."},
+    bass:{amp:{g:6,b:6,m:7,t:5},pu:"Ponte",tone:"7",tech:"Palheta",note:"Drive leve no baixo e palhetada sem parar acompanhando a caixa."},
+    rhythm:{drums:"Motorik constante sem perder o fôlego; viradas curtas.",vocal:"Entra direto sem pausa; sustenta as notas longas no refrão."}
+  },
+  {
+    id:"kids", n:"The Kids Aren't Alright", a:"The Offspring", bpm:100, tune:"Padrão",
+    trans:"Zero mexida no amp — exatamente o mesmo drive seco da anterior.",
+    lineup:{Cella:"Vocal",Mattar:"Guitarra 1",Camargo:"Baixo",Godoy:"Bateria",João:"Guitarra 2"},
+    g1:{clean:null,drive:C(7,5,7,5,1,0),map:[["Intro","D"],["Verso","D"],["Refrão","D"]],note:"Palm mute fechado na intro e verso; abre os power chords no refrão."},
+    g2:{clean:null,drive:C(7,5,8,5,1,0),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Solo","D"]],note:"Riff principal, dobras e o solo."},
+    bass:{amp:{g:5,b:6,m:6,t:6},pu:"Ponte + Braço",tone:"7",tech:"Palheta",note:"Firme nas oitavas e corridas rápidas na transição pro refrão."},
+    rhythm:{drums:"Punk rock reto (dobrado na sensação); caixa seca e rápida.",vocal:"Fraseado rápido no verso e refrão aberto."}
+  },
+  {
+    id:"cpm22", n:"Um Minuto Para o Fim do Mundo", a:"CPM 22", bpm:160, tune:"Padrão",
+    trans:"Zero mexida no amp de novo — fecha o bloco em afinação padrão.",
+    lineup:{Cella:"Baixo",Mattar:"Guitarra 1",Camargo:"Guitarra 2",Godoy:"Bateria",João:"Vocal"},
+    g1:{clean:null,drive:C(7,5,7,5,1,0),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Solo","D"],["Final","D"]],note:"Power chords A5, C5, G5, F5 na intro. Palm mute no verso, abre no refrão."},
+    g2:{clean:null,drive:C(7,5,8,5,1,0),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Solo","D"],["Final","D"]],note:"Riffs e solos. Na intro, entra depois do baixo e da base."},
+    bass:{amp:{g:5,b:6,m:7,t:6},pu:"Ponte + Braço",tone:"7",tech:"Palheta",note:"Cella no baixo — puxa a intro firme junto com a bateria."},
+    rhythm:{drums:"Bumbo duplo/rápido nas viradas e refrão bem aberto.",vocal:"João no vocal; refrão alto com segunda voz."}
+  },
+  {
+    id:"killing", n:"Killing in the Name", a:"Rage Against the Machine", bpm:84, tune:"Drop D", str:["D","A","D","G","B","E"], str4:["D","A","D","G"],
+    trans:"Reafinar para Drop D (desce só a 6ª: E → D). Mantém o mesmo drive seco.",
+    lineup:{Cella:"Vocal",Mattar:"Baixo",Camargo:"Guitarra 1",Godoy:"Bateria"},
+    g1:{clean:null,drive:C(7,5,7,5,1,0),map:[["Intro","D"],["Riff","D"],["Verso","D"],["Refrão","D"],["Final","D"]],note:"Staccato bem seco nas pausas. Reverb 0 obrigatório pra não vazar nos stops."},
+    g2:{clean:null,drive:null,map:[["Música toda","S"]],note:"Uma guitarra só; deixe o espaço aberto pro baixo e pra bateria."},
+    bass:{amp:{g:6,b:6,m:7,t:6},pu:"Ponte",tone:"8",tech:"Dedos / Palheta",note:"Mattar no baixo! Sobe o médio e o ataque pra cortar junto com o riff."},
+    rhythm:{drums:"Groove pesado e seco; cresce gradualmente no 'Fuck you, I won't do what you tell me'."},
+  },
+  {
+    id:"deftones", n:"My Own Summer (Shove It)", a:"Deftones", bpm:74, tune:"Drop D", str:["D","A","D","G","B","E"], str4:["D","A","D","G"],
+    tuneNote:"Original em Drop C#; em Drop D fica meio tom acima.",
+    trans:"Mantém Drop D; sobe gain pra 8 e cava o mid pra 4.",
+    lineup:{},
+    g1:{clean:null,drive:C(8,6,4,6,1,0),map:[["Intro","D"],["Riff","D"],["Verso","D"],["Refrão","D"],["Final","D"]],note:"No verso, segure acordes abafados e deixe espaço pra voz. Mid baixo dá o peso do Deftones."},
+    g2:{clean:C(3,5,5,6,4,2),drive:C(8,5,5,6,1,0),map:[["Intro","C"],["Riff","D"],["Verso","C"],["Refrão","D"],["Final","D"]],note:"Na intro e versos, notas soltas climáticas no clean com delay se tiver."},
+    bass:{amp:{g:6,b:7,m:5,t:5},pu:"Braço + Ponte",tone:"6",tech:"Palheta",note:"Grave pesado dobrando o riff principal; segura o peso no refrão."},
+    rhythm:{drums:"Caixa seca abrindo a música; prato forte nos refrões.",vocal:"Sussurrado no verso e gritado no 'Shove it!'."}
+  },
+  {
+    id:"everlong", n:"Everlong", a:"Foo Fighters", bpm:158, tune:"Drop D", str:["D","A","D","G","B","E"], str4:["D","A","D","G"],
+    trans:"Mantém Drop D; volta o mid pra 7 e liga o clean só pra parte calma.",
+    lineup:{},
+    g1:{clean:C(3,5,5,6,4,2),drive:C(6,5,7,5,1,1),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Parte calma","C"],["Final","D"]],note:"Afinação original é Drop D (power chords na 6ª/5ª/4ª). Clean só na parte dos sussurros."},
+    g2:{clean:C(3,5,5,6,4,2),drive:C(7,5,8,5,1,1),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Parte calma","C"],["Final","D"]],note:"Oitavas agudas no refrão; mesma troca pro clean na parte calma."},
+    bass:{amp:{g:5,b:6,m:6,t:5},pu:"Ponte + Braço",tone:"6",tech:"Palheta",note:"Semicolcheias constantes na mão direita mantendo a propulsão."},
+    rhythm:{drums:"Chimbal rápido em semicolcheias sem perder a pegada; grande virada na volta da parte calma.",vocal:"Mantém a energia alta e cai totalmente na ponte sussurrada."}
+  },
+  {
+    id:"ihate", n:"I Hate Everything About You", a:"Three Days Grace", bpm:89, tune:"Drop D", str:["D","A","D","G","B","E"], str4:["D","A","D","G"],
+    trans:"Fecha o bloco Drop D usando exatamente o mesmo clean da anterior.",
+    lineup:{Cella:"Vocal",Mattar:"Baixo",Camargo:"Guitarra 1",Godoy:"Bateria"},
+    g1:{clean:C(3,5,5,6,4,2),drive:C(7,5,6,5,1,1),map:[["Intro","C"],["Verso","C"],["Pré","D"],["Refrão","D"],["Verso","C"],["Pré","D"],["Refrão","D"],["Final","D"]],note:"O verso original é violão: faça a levada no clean, meio + braço."},
+    g2:{clean:C(3,5,5,6,4,2),drive:C(7,5,7,5,1,1),map:[["Intro","C"],["Verso","C"],["Pré","D"],["Refrão","D"],["Verso","C"],["Pré","D"],["Refrão","D"],["Final","D"]],note:"Se dobrar, arpejos limpos no verso por cima da base."},
+    bass:{amp:{g:5,b:6,m:6,t:5},pu:"Braço + Ponte",tone:"6",tech:"Palheta",note:"Mattar no baixo — entra pesado no pré-refrão e segura o refrão aberto."},
+    rhythm:{drums:"Verso contido no chimbal; ataque forte no refrão.",vocal:"Contraste forte entre o verso seco e o refrão rasgado."}
+  },
+  {
+    id:"down", n:"Down in a Hole", a:"Alice in Chains", bpm:114, tune:"½↓", tuneFull:"Meio tom abaixo", str:["Eb","Ab","Db","Gb","Bb","Eb"], str4:["Eb","Ab","Db","Gb"],
+    trans:"Reafinar ½ tom abaixo: 5 primeiras descem ½ tom; 6ª sobe de D pra Eb.",
+    lineup:{},
+    g1:{clean:C(3,5,5,6,4,2),drive:C(6,5,6,5,1,1),map:[["Intro","C"],["Verso","C"],["Refrão","D"],["Verso","C"],["Refrão","D"],["Final","C"]],note:"Verso limpo e contido; o refrão abre num drive médio, sem exagerar no gain."},
+    g2:{clean:C(3,5,5,6,4,2),drive:C(6,5,7,5,1,1),map:[["Intro","C"],["Verso","C"],["Refrão","D"],["Verso","C"],["Refrão","D"],["Final","C"]],note:"Melodia da intro no clean; no refrão dobra a base ou faz frases agudas."},
+    bass:{amp:{g:4,b:6,m:6,t:5},pu:"Braço",tone:"5",tech:"Dedos",note:"Grave quente e encorpado, sustentando as notas longas."},
+    rhythm:{drums:"Pegada pesada e cadenciada; pratos cheios no refrão.",vocal:"Harmonia de duas vozes no refrão faz toda a diferença."}
+  },
+  {
+    id:"misery", n:"Misery Business", a:"Paramore", bpm:173, tune:"Drop Db", str:["Db","Ab","Db","Gb","Bb","Eb"], str4:["Db","Ab","Db","Gb"],
+    trans:"Reafinação rápida: desce SÓ a 6ª corda (Eb → Db). Desliga o clean e zera reverb.",
+    lineup:{},
+    g1:{clean:null,drive:C(7,5,6,5,1,0),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Ponte","D"],["Final","D"]],note:"Base com palm mute rápido e muita palhetada; energia constante."},
+    g2:{clean:null,drive:C(7,5,7,5,1,0),map:[["Intro","D"],["Verso","D"],["Refrão","D"],["Ponte","D"],["Final","D"]],note:"Riff agudo da intro, oitavas e o solo."},
+    bass:{amp:{g:5,b:6,m:7,t:6},pu:"Ponte + Braço",tone:"7",tech:"Palheta",note:"Muito rápido e articulado; acompanha todas as paradas antes do solo."},
+    rhythm:{drums:"Altíssima energia; atenção na parada seca antes do último refrão.",vocal:"Rápido e incisivo; segura o fôlego na ponte."}
+  },
+  {
+    id:"toxicity", n:"Toxicity", a:"System Of A Down", bpm:118, tune:"Drop C", str:["C","G","C","F","A","D"], str4:["C","G","C","F"],
+    trans:"Última música: desce TODAS as cordas ½ tom a partir de Drop Db (C G C F A D).",
+    obs:"Treino: acertar a ponte e o corte final.",
+    lineup:{Cella:"Vocal",Mattar:"Baixo",Camargo:"Guitarra 1",Godoy:"Bateria"},
+    g1:{clean:C(3,5,5,6,4,1),drive:C(8,6,5,5,1,0),map:[["Intro","D"],["Verso","C"],["Refrão","D"],["Pós","D"],["Riff","D"],["Verso","C"],["Refrão","D"],["Pós","D"],["Ponte","D"],["Final","D"]],note:"Verso dedilhado e limpo. Drive seco (reverb 0) pra cortar no último 'disorder'."},
+    g2:{clean:null,drive:C(8,5,5,5,1,0),map:[["Intro","D"],["Verso","S"],["Refrão","D"],["Pós","D"],["Riff","D"],["Verso","S"],["Refrão","D"],["Pós","D"],["Ponte","S"],["Final","D"]],note:"Se houver guitarra 2, dobra o riff pesado e descansa no verso."},
+    bass:{amp:{g:6,b:6,m:6,t:6},pu:"Ponte + Braço",tone:"7",tech:"Palheta",note:"Mattar no baixo em Drop C! Sobe o médio/agudo pra corda C grave não sumir na sala."},
+    rhythm:{drums:"Tons marcados na intro e na ponte; fecha num corte seco total no último 'disorder'.",vocal:"A voz puxa todas as viradas — combinem sinal de cabeça pro refrão e corte final."},
+    parts:[
+      {n:"Intro",en:"Intro",cue:"A bateria conta e entra o riff principal, com os tons marcando.",g1:"D",g2:"D"},
+      {n:"Verso 1",en:"Verse",cue:"O peso para, a bateria fica no chimbal e a voz entra cantando rápido.",g1:"C",g2:"S"},
+      {n:"Refrão",en:"Chorus",cue:"O verso fecha com frase repetida; a voz grita e o peso volta.",g1:"D",g2:"D"},
+      {n:"Pós-refrão",en:"Post-chorus",cue:"Acordes longos dando sensação de desacelerar. Fecha com 'disorder' 3x.",g1:"D",g2:"D"},
+      {n:"Riff",en:"Interlude",cue:"Volta o riff da intro, igualzinho.",g1:"D",g2:"D"},
+      {n:"Verso 2",en:"Verse",cue:"Igual ao verso 1.",g1:"C",g2:"S"},
+      {n:"Refrão",en:"Chorus",cue:"Igual ao primeiro.",g1:"D",g2:"D"},
+      {n:"Pós-refrão",en:"Post-chorus",cue:"Igual ao primeiro, com 'disorder' 3x.",g1:"D",g2:"D"},
+      {n:"Ponte",en:"Bridge",cue:"Parte mais baixa: voz melódica e bateria nos tons, crescendo a cada volta.",g1:"D",g2:"S",tip:"G1 toca leve (volume da guitarra baixo) e cresce junto."},
+      {n:"Final",en:"Outro",cue:"Explode no pós-refrão em peso máximo. Corta seco no último 'disorder'.",g1:"D",g2:"D"}
+    ]
+  }
+];
+
+// State
+let selectedMember = "Todos";
+let activeSongIdx = null;
+let detailFilter = "all"; // all, g1, g2, bass, rhythm
+let artCache = {};
+
+try{
+  selectedMember = localStorage.getItem("expanta_member") || "Todos";
+  if(!MEMBERS.includes(selectedMember)) selectedMember = "Todos";
+  artCache = JSON.parse(localStorage.getItem("expanta_art_v1") || "{}") || {};
+}catch(e){}
+
+const FALLBACK_ART = `data:image/svg+xml;utf8,` + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#242424"/><circle cx="50" cy="50" r="30" fill="#181818" stroke="#3a3a3a" stroke-width="2"/><circle cx="50" cy="50" r="9" fill="#1db954"/></svg>`
+);
+
+function getArt(song){
+  return artCache[song.id] || FALLBACK_ART;
+}
+
+// Fetch official album covers from iTunes API (cached in localStorage)
+async function loadCovers(){
+  const missing = SONGS.filter(s => !artCache[s.id]);
+  if(!missing.length) return;
+  for(const song of missing){
+    try{
+      const q = encodeURIComponent(`${song.n}${song.a}`);
+      const res = await fetch(`https://itunes.apple.com/search?term=${q}&entity=song&limit=1`); if(!res.ok) continue; const data = await res.json(); const url = data.results?.[0]?.artworkUrl100; if(url){ const hi = url.replace("100x100bb","300x300bb"); artCache[song.id] = hi; document.querySelectorAll(`img[data-art="${song.id}"]`).forEach(img => { img.src = hi; });
+        try{ localStorage.setItem("expanta_art_v1", JSON.stringify(artCache)); }catch(e){}
+      }
+    }catch(e){}
+  }
+}
+
+function renderMembers(){
+  const el = document.getElementById("members");
+  el.innerHTML = MEMBERS.map(m =>
+    `<button type="button" data-m="${m}" aria-pressed="${m===selectedMember}">${m}</button>`
+  ).join("");
+}
+
+function renderSummary(){
+  const el = document.getElementById("summary");
+  if(selectedMember === "Todos"){ el.hidden = true; return; }
+  const tally = {};
+  let total = 0;
+  for(const s of SONGS){
+    const r = s.lineup[selectedMember];
+    if(r){
+      total++;
+      const cat = ROLE_META[r].cat;
+      tally[cat] = (tally[cat] || 0) + 1;
+    }
+  }
+  const parts = Object.entries(tally).map(([k,v]) => `<span>${v}${k}</span>`).join(" · ");
+  el.hidden = false;
+  el.innerHTML = `<b>${selectedMember} ·${total} músicas</b><div class="counts">${parts || "Sem músicas atribuídas"}</div>`;
+}
+
+function renderList(){
+  renderMembers();
+  renderSummary();
+  const listEl = document.getElementById("songList");
+  listEl.innerHTML = SONGS.map((s, i) => {
+    const role = selectedMember !== "Todos" ? s.lineup[selectedMember] : null;
+    const isDim = selectedMember !== "Todos" && !role;
+    const tuneHtml = s.tune !== "Padrão" ? `<span class="tune-chip">${s.tune}</span>` : "";
+    let roleHtml = "";
+    if(role){
+      const rm = ROLE_META[role];
+      roleHtml = `<span class="role-chip ${rm.cls}">${rm.icon}${rm.short}</span>`;
+    }
+    return `<button type="button" class="track${isDim?" dim":""}" data-i="${i}">
+      <span class="idx">${i+1}</span>
+      <span class="art"><img data-art="${s.id}" src="${getArt(s)}" alt="" loading="lazy"></span>
+      <span class="meta">
+        <span class="title">${
